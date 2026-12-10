@@ -1,0 +1,9 @@
+name: Restaurant Alaverdi
+kind: concept
+tabLabel: Alaverdi
+subtitle: Georgisches Restaurant, Wien-Landstraße
+description: Tischreservierung direkt im ersten Bildschirm, Speisekarte, Lieferservice, Weinkeller und Anfahrt. Deutsch und Englisch.
+url: /beispiele/alaverdi.html
+displayUrl: alaverdi · Beispiel
+image: /images/referenzen/restaurant-alaverdi/image.jpg
+order: 2

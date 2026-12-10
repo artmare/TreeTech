@@ -1,0 +1,46 @@
+packages:
+- name: Onepager
+  price: € 350
+  description: Eine starke Seite für Ihren Betrieb. Ideal zum Start oder wenn bisher nur das Google-Profil existiert.
+  features:
+  - 1 Seite mit allen Infos auf einen Blick
+  - Texte schreiben wir für Sie
+  - Anruf- und WhatsApp-Button
+  - Anfrageformular
+  - Mit Ihrem Google-Profil verknüpft
+  - Impressum und Datenschutz
+  - Online in 7 Tagen
+  cta: Onepager anfragen
+  highlight: false
+- name: Business-Website
+  price: € 650
+  description: Für Betriebe mit mehreren Leistungen, die bei Google zu jeder davon gefunden werden wollen.
+  features:
+  - Bis zu 5 Seiten, eigene Seite pro Leistung
+  - Alles aus dem Onepager
+  - 'Google-Grundoptimierung: Titel, Beschreibungen, Search Console'
+  - Bewertungen und Referenzen eingebunden
+  - Anfrageformular mit Foto-Upload
+  - Online in 7 Tagen
+  cta: Business-Website anfragen
+  highlight: true
+- name: Größeres Projekt
+  price: Angebot in 24 Stunden
+  description: Mehr als 5 Seiten, Online-Terminbuchung, Shop, mehrere Sprachen oder ein Relaunch mit Umzug der Google-Rankings.
+  features:
+  - Fixpreis nach kurzem Gespräch
+  - Relaunch ohne Ranking-Verlust
+  - Automatische Anfrage-Bestätigung
+  - Schnittstellen zu Ihren Tools
+  cta: Projekt besprechen
+  highlight: false
+extras:
+- price: € 39 / Monat
+  label: 'Pflege: Hosting, .at-Domain, SSL, Backups, kleine Änderungen per WhatsApp'
+- price: € 50
+  label: jede weitere Seite
+- price: € 90
+  label: weitere Sprache
+- price: € 79
+  label: Google-Unternehmensprofil einrichten
+note: 'Alle Preise sind Endpreise. Bezahlung: 50 % bei Auftrag, 50 % beim Livegang. Pflege monatlich kündbar.'

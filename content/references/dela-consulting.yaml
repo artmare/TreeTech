@@ -1,0 +1,9 @@
+name: DELA Consulting
+kind: client
+tabLabel: Dela Consulting
+subtitle: IT-Beratung für Oracle ERP und APEX, Bratislava
+description: Zweisprachige Firmenwebsite (EN/SK) mit Leistungen, Vorgehen, anonymisierten Referenzprojekten und Kontakt.
+url: https://delaconsulting.com/
+displayUrl: delaconsulting.com
+image: /images/referenzen/dela-consulting/image.jpg
+order: 1

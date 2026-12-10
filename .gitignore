@@ -1,17 +1,8 @@
-.next
 node_modules
+.next
 out
-dist
-.env
-.env*.local
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-.DS_Store
-*.tsbuildinfo
-
+.env*
+!.env.example
 .vercel
-
-# Local agent/tool artifacts
-.codex/
+*.tsbuildinfo
+next-env.d.ts
