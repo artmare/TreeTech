@@ -35,7 +35,7 @@ Jede Änderung im Admin wird ein Commit, Vercel baut die Seite automatisch neu.
 
 ## Umgebungsvariablen
 
-Siehe `.env.example`. Ohne `NEXT_PUBLIC_GA_ID` gibt es weder Banner noch Tracking; ohne `RESEND_API_KEY` bietet das Formular eine vorausgefüllte WhatsApp-Nachricht an.
+Siehe `.env.example`. Ohne `NEXT_PUBLIC_GA_MEASUREMENT_ID` gibt es weder Banner noch Tracking; ohne `RESEND_API_KEY` bietet das Formular eine vorausgefüllte WhatsApp-Nachricht an.
 
 ## Weiterleitungen
 

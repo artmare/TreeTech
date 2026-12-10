@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CONSENT_EVENT, CONSENT_KEY, track, type ConsentState } from '@/lib/analytics';
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 /**
  * GA4 with opt-in consent (TKG 2021 § 165 Abs. 3, DSGVO Art. 6 Abs. 1 lit. a).
@@ -13,7 +13,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
  * Nothing is loaded from Google before the visitor clicks "Akzeptieren".
  * Consent Mode v2 defaults are set to "denied" and only the analytics signal
  * is granted; ad signals stay denied until an ads setup is added on purpose.
- * Without NEXT_PUBLIC_GA_ID the banner is not shown at all.
+ * Without NEXT_PUBLIC_GA_MEASUREMENT_ID the banner is not shown at all.
  */
 export function Analytics() {
   const [consent, setConsent] = useState<ConsentState | null | 'unknown'>('unknown');

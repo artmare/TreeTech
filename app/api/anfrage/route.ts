@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server';
  * Sends the request by e-mail through Resend when RESEND_API_KEY is set.
  * Without it the endpoint answers 503 and the form offers a pre-filled WhatsApp message instead.
  *
- * Env: RESEND_API_KEY, ANFRAGE_EMPFAENGER (to), ANFRAGE_ABSENDER (from, verified Resend domain).
+ * Env: RESEND_API_KEY, CONTACT_TO_EMAIL (to), CONTACT_FROM_EMAIL (from, verified Resend domain).
  */
 const FIELDS = ['firma', 'ort', 'branche', 'paket', 'kontakt', 'web'] as const;
 type Lead = Record<(typeof FIELDS)[number], string>;
@@ -27,8 +27,8 @@ export async function POST(req: Request) {
   const lead = Object.fromEntries(FIELDS.map((k) => [k, typeof body[k] === 'string' ? (body[k] as string).trim().slice(0, MAX) : ''])) as Lead;
   if (!lead.firma || !lead.ort || !lead.kontakt) return NextResponse.json({ error: 'missing_fields' }, { status: 422 });
 
-  const { RESEND_API_KEY, ANFRAGE_EMPFAENGER, ANFRAGE_ABSENDER } = process.env;
-  if (!RESEND_API_KEY || !ANFRAGE_EMPFAENGER || !ANFRAGE_ABSENDER) {
+  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
     return NextResponse.json({ error: 'mail_not_configured' }, { status: 503 });
   }
 
@@ -37,8 +37,8 @@ export async function POST(req: Request) {
     method: 'POST',
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: ANFRAGE_ABSENDER,
-      to: ANFRAGE_EMPFAENGER.split(',').map((s) => s.trim()),
+      from: CONTACT_FROM_EMAIL,
+      to: CONTACT_TO_EMAIL.split(',').map((s) => s.trim()),
       subject: `Gratis-Vorschau: ${lead.firma}, ${lead.ort}`,
       html: `<h2>Neue Anfrage über treetech.at</h2><table>${rows}</table>`,
       reply_to: lead.kontakt.includes('@') ? lead.kontakt : undefined,
