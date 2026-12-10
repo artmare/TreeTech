@@ -21,10 +21,21 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
   const [current, setCurrent] = useState(0);
   const [auto, setAuto] = useState(true);
   const [fading, setFading] = useState(false);
+  const [visible, setVisible] = useState(true);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  // Rotate only while the showcase is on screen: no re-renders while the visitor scrolls further down.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
-    if (!auto || items.length < 2) return;
+    if (!auto || !visible || items.length < 2) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = window.setInterval(() => {
       if (document.hidden) return;
@@ -35,7 +46,7 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
       }, 300);
     }, ROTATE_MS);
     return () => window.clearInterval(id);
-  }, [auto, items.length]);
+  }, [auto, visible, items.length]);
 
   const select = (i: number) => {
     setAuto(false);
@@ -54,7 +65,7 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
   const external = item.url.startsWith('http');
 
   return (
-    <div className="stage">
+    <div className="stage" ref={stageRef}>
       <div className="tabs" role="tablist" aria-label="Unsere Arbeiten" onKeyDown={onKeyDown}>
         {items.map((it, i) => (
           <button
@@ -82,10 +93,23 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
           <div className="url">{item.displayUrl}</div>
         </div>
         <div className="demo" id="showcase-panel" role="tabpanel" aria-labelledby={`tab-${item.slug}`} style={{ opacity: fading ? 0.15 : 1 }}>
+          {/* All screenshots stay mounted and decoded; switching only toggles opacity (no new decode mid-scroll). */}
           <div className="shot">
-            {item.image ? (
-              <Image src={item.image} alt={`Startseite ${item.name}`} width={1280} height={800} sizes="(max-width: 900px) 100vw, 640px" priority={current === 0} />
-            ) : null}
+            {items.map((it, i) =>
+              it.image ? (
+                <Image
+                  key={it.slug}
+                  src={it.image}
+                  alt={i === current ? `Startseite ${it.name}` : ''}
+                  aria-hidden={i === current ? undefined : true}
+                  width={1280}
+                  height={800}
+                  sizes="(max-width: 900px) 100vw, 640px"
+                  priority={i === 0}
+                  className={i === current ? 'on' : undefined}
+                />
+              ) : null,
+            )}
           </div>
           <div className="cap">
             <div>
