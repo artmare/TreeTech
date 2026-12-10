@@ -35,6 +35,10 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Pin the workspace root (a stray package-lock.json in the home folder confuses Turbopack on Windows).
+  turbopack: { root: process.cwd() },
+  // Allow opening `next dev` via LAN/loopback IPs, not only via localhost.
+  allowedDevOrigins: ['127.0.0.1', '192.168.56.1', '192.168.*.*'],
   images: { formats: ['image/avif', 'image/webp'] },
   async redirects() {
     const specific = LOCALES.flatMap((l) => MAP.map(([from, to]) => ({ source: `/${l}${from}`, destination: to, permanent: true })));
