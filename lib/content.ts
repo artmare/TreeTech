@@ -2,7 +2,8 @@ import 'server-only';
 import { cache } from 'react';
 import { reader } from './reader';
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://treetech.at').replace(/\/$/, '');
+// Canonical domain. Deliberately not read from env: the old NEXT_PUBLIC_SITE_URL in Vercel points to treetech.vercel.app.
+export const SITE_URL = 'https://treetech.at';
 
 function required<T>(value: T | null, name: string): T {
   if (value === null) throw new Error(`Content "${name}" is missing. Check the content/ folder.`);
