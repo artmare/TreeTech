@@ -37,7 +37,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'] },
   async redirects() {
-    return LOCALES.flatMap((l) => MAP.map(([from, to]) => ({ source: `/${l}${from}`, destination: to, permanent: true })));
+    const specific = LOCALES.flatMap((l) => MAP.map(([from, to]) => ({ source: `/${l}${from}`, destination: to, permanent: true })));
+    // Catch-all: any other old localized URL falls through to the same path without the prefix.
+    const fallback = LOCALES.map((l) => ({ source: `/${l}/:path+`, destination: '/:path+', permanent: true }));
+    return [...specific, ...fallback];
   },
   async headers() {
     return [
