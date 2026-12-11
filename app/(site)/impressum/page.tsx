@@ -1,8 +1,9 @@
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/PageHeader';
 import { getSettings } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'Impressum', alternates: { canonical: '/impressum' } };
+export const metadata: Metadata = pageMeta({ path: '/impressum', title: 'Impressum', description: 'Impressum von TreeTech, Maksym Prostakov, Webdesign in 1100 Wien: Kontakt, GISA-Zahl, Gewerbe und Offenlegung nach Mediengesetz.' });
 
 export default async function ImpressumPage() {
   const s = await getSettings();

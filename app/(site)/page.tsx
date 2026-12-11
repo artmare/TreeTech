@@ -23,7 +23,7 @@ export default async function HomePage() {
           <div className="htop">
             <div>
               <h1>{home.heroTitle}</h1>
-              <p className="lead" style={{ marginTop: 20 }}>
+              <p className="lead mt20">
                 {home.heroLead}
               </p>
               <div className="cta">

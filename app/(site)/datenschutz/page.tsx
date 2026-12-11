@@ -1,9 +1,10 @@
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { ConsentSettingsButton } from '@/components/ConsentSettingsButton';
 import { PageHeader } from '@/components/PageHeader';
 import { getSettings } from '@/lib/content';
 
-export const metadata: Metadata = { title: 'Datenschutzerklärung', alternates: { canonical: '/datenschutz' } };
+export const metadata: Metadata = pageMeta({ path: '/datenschutz', title: 'Datenschutzerklärung', description: 'Datenschutzerklärung von TreeTech: welche Daten die Website verarbeitet, Google Analytics nur mit Einwilligung und Ihre Rechte nach DSGVO.' });
 
 export default async function DatenschutzPage() {
   const s = await getSettings();

@@ -5,7 +5,7 @@ export default function NotFound() {
     <section className="band nf">
       <h1>Diese Seite gibt es nicht (mehr).</h1>
       <p className="muted">Vielleicht hilft einer dieser Links weiter.</p>
-      <div className="cta" style={{ justifyContent: 'center' }}>
+      <div className="cta jc">
         <Link className="btn or" href="/">
           Zur Startseite
         </Link>

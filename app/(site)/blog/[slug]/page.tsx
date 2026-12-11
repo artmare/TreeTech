@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -5,7 +6,7 @@ import { Contact } from '@/components/Contact';
 import { extractHeadings, MarkdocContent } from '@/components/MarkdocContent';
 import { PageHeader } from '@/components/PageHeader';
 import { PostCard } from '@/components/Sections';
-import { formatDate, getPost, getPosts, SITE_URL } from '@/lib/content';
+import { formatDate, getPost, getPosts, getSettings, SITE_URL } from '@/lib/content';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -18,12 +19,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return {};
-  return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: { type: 'article', title: post.title, description: post.excerpt, publishedTime: post.publishedAt ?? undefined },
-  };
+  return pageMeta({ path: `/blog/${post.slug}`, title: post.title, description: post.seoDescription || post.excerpt, type: 'article', publishedTime: post.publishedAt ?? undefined });
 }
 
 export default async function PostPage({ params }: Props) {
@@ -33,6 +29,7 @@ export default async function PostPage({ params }: Props) {
   const headings = extractHeadings(post.node);
   const more = (await getPosts()).filter((p) => p.slug !== slug).slice(0, 3);
   const published = post.publishedAt ?? '';
+  const s = await getSettings();
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -40,8 +37,9 @@ export default async function PostPage({ params }: Props) {
     headline: post.title,
     description: post.excerpt,
     datePublished: published,
-    author: { '@type': 'Organization', name: 'TreeTech', url: SITE_URL },
-    publisher: { '@type': 'Organization', name: 'TreeTech' },
+    dateModified: published,
+    author: { '@type': 'Person', name: s.owner, jobTitle: 'Webentwickler, Gründer von TreeTech', url: `${SITE_URL}/ueber-uns`, worksFor: { '@type': 'Organization', name: s.companyName, url: SITE_URL } },
+    publisher: { '@type': 'Organization', name: s.companyName, url: SITE_URL, logo: `${SITE_URL}/icon.svg` },
     mainEntityOfPage: `${SITE_URL}/blog/${slug}`,
     inLanguage: 'de-AT',
   };
@@ -52,11 +50,13 @@ export default async function PostPage({ params }: Props) {
       <section className="band">
         <div className="wrap artg">
           <article className="art">
-            <div className="amt" style={{ marginBottom: 28 }}>
-              <span className="pill real" style={{ margin: 0 }}>
+            <div className="amt mb28">
+              <span className="pill real m0">
                 {post.category}
               </span>
-              <span>Von TreeTech</span>
+              <span>
+                Von <Link href="/ueber-uns" rel="author">{s.owner}</Link>
+              </span>
               <span>
                 Veröffentlicht: <time dateTime={published}>{formatDate(published)}</time>
               </span>
@@ -84,7 +84,7 @@ export default async function PostPage({ params }: Props) {
               </nav>
             ) : null}
             <div className="cta2">
-              <b style={{ fontSize: 18 }}>Sehen Sie Ihre Website, bevor Sie sich entscheiden.</b>
+              <b className="fs18">Sehen Sie Ihre Website, bevor Sie sich entscheiden.</b>
               <p>Name Ihres Betriebs und Ort genügen. Die Vorschau haben Sie in 3 Werktagen, kostenlos.</p>
               <Link className="btn or" href="/kontakt">
                 Gratis-Vorschau anfordern
@@ -94,7 +94,7 @@ export default async function PostPage({ params }: Props) {
         </div>
         {more.length ? (
           <div className="wrap more2">
-            <h2 style={{ fontSize: 'clamp(24px,3vw,34px)', marginBottom: 20 }}>Weiterlesen</h2>
+            <h2 className="h2s mb20">Weiterlesen</h2>
             <div className="posts">
               {more.map((p) => (
                 <PostCard key={p.slug} post={p} />

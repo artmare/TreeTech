@@ -1,13 +1,14 @@
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Contact } from '@/components/Contact';
 import { PageHeader } from '@/components/PageHeader';
 import { Industries, IndustryNeeds } from '@/components/Sections';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/branchen',
   title: 'Websites für jede Branche',
   description: 'Websites für Handwerk, Praxen, Kanzleien, Gastronomie, Handel und Start-ups in Wien und Österreich.',
-  alternates: { canonical: '/branchen' },
-};
+});
 
 export default function BranchenPage() {
   return (

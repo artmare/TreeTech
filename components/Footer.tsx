@@ -49,7 +49,7 @@ export async function Footer() {
         <a className="btn or" href={`tel:${s.phoneE164}`}>
           Anrufen
         </a>
-        <a className="btn gh" style={{ color: '#fff' }} href={`https://wa.me/${s.whatsapp}`}>
+        <a className="btn gh on-dark" href={`https://wa.me/${s.whatsapp}`}>
           WhatsApp
         </a>
       </div>

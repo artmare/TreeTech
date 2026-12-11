@@ -1,7 +1,8 @@
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/PageHeader';
 
-export const metadata: Metadata = { title: 'Allgemeine Geschäftsbedingungen', alternates: { canonical: '/agb' } };
+export const metadata: Metadata = pageMeta({ path: '/agb', title: 'Allgemeine Geschäftsbedingungen', description: 'AGB von TreeTech für Websites, Pflege und IT-Dienstleistungen: Vorschau, Fixpreis, Zahlung, Rechte und Haftung nach österreichischem Recht.' });
 
 const SECTIONS: ReadonlyArray<readonly [string, readonly string[]]> = [
   ['1. Geltungsbereich', [

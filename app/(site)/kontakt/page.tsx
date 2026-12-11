@@ -1,12 +1,13 @@
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Contact } from '@/components/Contact';
 import { PageHeader } from '@/components/PageHeader';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/kontakt',
   title: 'Kontakt & Gratis-Vorschau',
   description: 'Rufen Sie an, schreiben Sie auf WhatsApp oder fordern Sie Ihre kostenlose Website-Vorschau an. Antwort innerhalb eines Werktags.',
-  alternates: { canonical: '/kontakt' },
-};
+});
 
 export default function KontaktPage() {
   return (

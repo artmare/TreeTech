@@ -97,10 +97,10 @@ export function ContactForm({ whatsapp }: { whatsapp: string }) {
       <button className="btn or full" type="submit" disabled={status.kind === 'sending'}>
         {status.kind === 'sending' ? 'Wird gesendet…' : 'Gratis-Vorschau anfordern'}
       </button>
-      <p className="muted full" style={{ fontSize: 13 }}>
+      <p className="muted full fs13">
         Kostenlos und unverbindlich. Wir melden uns innerhalb eines Werktags. Mehr dazu in den <a href="/datenschutz">Datenschutzhinweisen</a>.
       </p>
-      <div id="form-status" role="status" aria-live="polite" className="full" style={{ display: status.kind === 'ok' || status.kind === 'error' ? 'block' : 'none' }}>
+      <div id="form-status" role="status" aria-live="polite" className="full" hidden={!(status.kind === 'ok' || status.kind === 'error')}>
         {status.kind === 'ok' ? (
           <div className="form-status">Danke! Ihre Anfrage für {status.name} ist bei uns. Wir melden uns innerhalb eines Werktags.</div>
         ) : null}

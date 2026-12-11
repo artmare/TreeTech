@@ -92,7 +92,7 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
           <i />
           <div className="url">{item.displayUrl}</div>
         </div>
-        <div className="demo" id="showcase-panel" role="tabpanel" aria-labelledby={`tab-${item.slug}`} style={{ opacity: fading ? 0.15 : 1 }}>
+        <div className={`demo${fading ? ' fading' : ''}`} id="showcase-panel" role="tabpanel" aria-labelledby={`tab-${item.slug}`}>
           {/* All screenshots stay mounted and decoded; switching only toggles opacity (no new decode mid-scroll). */}
           <div className="shot">
             {items.map((it, i) =>
@@ -100,7 +100,8 @@ export function HeroShowcase({ items }: { items: ShowcaseItem[] }) {
                 <Image
                   key={it.slug}
                   src={it.image}
-                  alt={i === current ? `Startseite ${it.name}` : ''}
+                  alt={`Startseite ${it.name}`}
+                  title={it.name}
                   aria-hidden={i === current ? undefined : true}
                   width={1280}
                   height={800}

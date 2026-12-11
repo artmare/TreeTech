@@ -1,13 +1,14 @@
+import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Contact } from '@/components/Contact';
 import { PageHeader } from '@/components/PageHeader';
 import { Guarantee } from '@/components/Sections';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: '/ueber-uns',
   title: 'Über uns',
   description: 'TreeTech ist ein kleines Webstudio aus Wien-Favoriten. Fixpreis, Gratis-Vorschau und ein persönlicher Ansprechpartner.',
-  alternates: { canonical: '/ueber-uns' },
-};
+});
 
 const VALUES = [
   ['Fixpreis statt Stundenzettel', 'Sie wissen vor dem Start, was es kostet.'],
@@ -24,7 +25,7 @@ export default function UeberUnsPage() {
         <div className="wrap feat">
           <div>
             <h2>Zwei Leute, ein Ansprechpartner, kein Callcenter</h2>
-            <p className="muted" style={{ marginTop: 16 }}>
+            <p className="muted mt16">
               TreeTech ist ein kleines Webstudio aus Wien-Favoriten. Sie reden immer direkt mit den Leuten, die Ihre Seite bauen.
             </p>
           </div>
@@ -37,7 +38,7 @@ export default function UeberUnsPage() {
               Wir drehen das um. Sie sehen Ihre Website zuerst, gratis. Der Preis steht vorher fest. Und alles, was wir bauen, gehört Ihnen:
               Domain, Texte, Fotos und Code.
             </p>
-            <ul className="list" style={{ marginTop: 28 }}>
+            <ul className="list mt28">
               {VALUES.map(([t, d]) => (
                 <li key={t}>
                   <b>{t}</b>

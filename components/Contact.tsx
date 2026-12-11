@@ -8,7 +8,7 @@ export async function Contact() {
       <div className="wrap cgrid">
         <div>
           <h2>Holen Sie sich Ihre Gratis-Vorschau</h2>
-          <p className="lead" style={{ marginTop: 16 }}>
+          <p className="lead mt16">
             Firmenname und Ort genügen. In 3 Werktagen sehen Sie Ihre neue Website. Danach entscheiden Sie.
           </p>
           <div className="ways">

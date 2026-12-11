@@ -35,6 +35,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Styles are small (~20 KB): inline them so the first paint does not wait for a CSS request.
+  experimental: { inlineCss: true },
   // Pin the workspace root (a stray package-lock.json in the home folder confuses Turbopack on Windows).
   turbopack: { root: process.cwd() },
   // Allow opening `next dev` via LAN/loopback IPs, not only via localhost.
@@ -44,7 +46,9 @@ const nextConfig: NextConfig = {
     const specific = LOCALES.flatMap((l) => MAP.map(([from, to]) => ({ source: `/${l}${from}`, destination: to, permanent: true })));
     // Catch-all: any other old localized URL falls through to the same path without the prefix.
     const fallback = LOCALES.map((l) => ({ source: `/${l}/:path+`, destination: '/:path+', permanent: true }));
-    return [...specific, ...fallback];
+    // One host only: www.treetech.at → treetech.at (avoids duplicate content).
+    const www = { source: '/:path*', has: [{ type: 'host' as const, value: 'www.treetech.at' }], destination: 'https://treetech.at/:path*', permanent: true };
+    return [www, ...specific, ...fallback];
   },
   async headers() {
     return [

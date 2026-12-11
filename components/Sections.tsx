@@ -60,7 +60,7 @@ export function Features() {
       <div className="wrap feat">
         <div>
           <h2>Was jede TreeTech-Website mitbringt</h2>
-          <p className="muted" style={{ marginTop: 16 }}>
+          <p className="muted mt16">
             Keine Baukasten-Seite, kein Abo-Zwang. Eine schnelle, saubere Website, die Ihnen gehört und die bei Google gefunden wird.
           </p>
           <div className="cta">
@@ -134,18 +134,18 @@ export function Process() {
           <h2>Von der ersten Nachricht bis online: eine Woche.</h2>
           <p>Sie brauchen keine Texte, keinen Fragebogen und keine Zeit für fünf Termine. Ein Gespräch von 30 Minuten reicht.</p>
         </div>
-        <div className="fahr">
+        <ol className="fahr">
           {PROCESS.map(([t, h, p, c]) => (
-            <div className="row" key={t}>
+            <li className="row" key={t}>
               <div className="t">{t}</div>
               <div>
                 <h3>{h}</h3>
                 <p>{p}</p>
               </div>
               <div className="c">{c}</div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
@@ -155,7 +155,7 @@ export function Guarantee() {
   return (
     <section className="band promise">
       <div className="wrap">
-        <h2 style={{ marginBottom: 36, maxWidth: '16em' }}>Unser Versprechen, schwarz auf weiß</h2>
+        <h2 className="mb36 mw16">Unser Versprechen, schwarz auf weiß</h2>
         <div className="pr">
           <div>
             <h3>Vorschau gratis</h3>
@@ -179,7 +179,7 @@ export function MoreServices() {
   return (
     <section className="band">
       <div className="wrap">
-        <h2 style={{ marginBottom: 24 }}>Mehr als eine Website?</h2>
+        <h2 className="mb24">Mehr als eine Website?</h2>
         <div className="ind">
           {MORE_SERVICES.map(([t, d]) => (
             <div key={t}>
@@ -210,7 +210,7 @@ export function Work({ items, heading = true }: { items: Reference[]; heading?: 
           {items.map((d) => (
             <a key={d.slug} className="wk" href={d.url} target="_blank" rel={d.url.startsWith('http') ? 'noopener' : undefined}>
               <div className="th">
-                {d.image ? <Image src={d.image} alt={`Startseite ${d.name}`} width={1280} height={800} sizes="(max-width: 900px) 100vw, 600px" /> : null}
+                {d.image ? <Image src={d.image} alt={`Startseite ${d.name}`} title={d.name} width={1280} height={800} sizes="(max-width: 900px) 100vw, 600px" /> : null}
               </div>
               <div className="tx">
                 <span className={`pill${d.kind === 'client' ? ' real' : ''}`}>{d.kind === 'client' ? 'Kundenprojekt' : 'Beispiel-Konzept'}</span>
@@ -223,7 +223,7 @@ export function Work({ items, heading = true }: { items: Reference[]; heading?: 
           <Link className="wk" href="/kontakt">
             <div
               className="th"
-              style={{ background: '#0e4a34', display: 'grid', placeItems: 'center', color: '#b9f0cf', fontWeight: 800, fontSize: 26, fontStretch: '112%' }}
+              data-ph=""
             >
               Ihr Betrieb?
             </div>
@@ -246,7 +246,7 @@ export async function Faq() {
       <div className="wrap faq">
         <div>
           <h2>Häufige Fragen</h2>
-          <p className="muted" style={{ marginTop: 16 }}>
+          <p className="muted mt16">
             Ihre Frage ist nicht dabei? Rufen Sie an oder schreiben Sie auf WhatsApp. Wir antworten am selben Werktag.
           </p>
         </div>
@@ -266,13 +266,15 @@ export async function Faq() {
 export function PostCard({ post, big = false }: { post: PostMeta; big?: boolean }) {
   return (
     <Link className={`post${big ? ' big' : ''}`} href={`/blog/${post.slug}`}>
-      <span className="pill real">{post.category}</span>
-      <h3>{post.title}</h3>
-      <p>{post.excerpt}</p>
-      <div className="mt">
-        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-        <span>{post.readingMinutes} Min. Lesezeit</span>
-      </div>
+      <article>
+        <span className="pill real">{post.category}</span>
+        <h3>{post.title}</h3>
+        <p>{post.excerpt}</p>
+        <div className="mt">
+          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          <span>{post.readingMinutes} Min. Lesezeit</span>
+        </div>
+      </article>
     </Link>
   );
 }
@@ -285,7 +287,7 @@ export function BlogTeaser({ posts }: { posts: PostMeta[] }) {
         <div className="bhead">
           <div>
             <h2>Aus dem Blog</h2>
-            <p className="muted" style={{ marginTop: 10 }}>
+            <p className="muted mt10">
               Praxiswissen zu Website, Google und mehr Anfragen.
             </p>
           </div>

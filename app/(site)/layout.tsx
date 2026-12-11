@@ -4,18 +4,22 @@ import { Analytics } from '@/components/Analytics';
 import { Footer } from '@/components/Footer';
 import { Nav } from '@/components/Nav';
 import { getSettings, SITE_URL } from '@/lib/content';
+import { pageMeta } from '@/lib/seo';
 import './globals.css';
 
 // Self-hosted at build time: no request to Google Fonts from the visitor's browser.
 const archivo = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' });
 
+const HOME_META = pageMeta({
+  path: '/',
+  description: 'Websites für Unternehmen in Wien und ganz Österreich: Fixpreis ab € 350, Texte inklusive, in 7 Tagen online. Gratis-Vorschau in 3 Werktagen.',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Website erstellen lassen in Wien ab € 350 | TreeTech', template: '%s | TreeTech' },
-  description:
-    'Websites für Unternehmen in Wien und ganz Österreich. Fixpreis ab € 350, Texte inklusive, in 7 Tagen online. Gratis-Vorschau in 3 Werktagen, bevor Sie Ja sagen.',
-  openGraph: { type: 'website', locale: 'de_AT', siteName: 'TreeTech' },
-  alternates: { canonical: '/' },
+  ...HOME_META,
+  openGraph: { ...HOME_META.openGraph, title: 'Website erstellen lassen in Wien ab € 350 | TreeTech' },
   robots: process.env.VERCEL_ENV === 'preview' ? { index: false, follow: false } : undefined,
 };
 

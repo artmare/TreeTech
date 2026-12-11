@@ -124,6 +124,7 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: 'Titel' }, slug: { label: 'URL', description: 'Nach Veröffentlichung nicht mehr ändern' } }),
         excerpt: fields.text({ label: 'Kurzbeschreibung', description: 'Für Blog-Übersicht und Google (max. 160 Zeichen)', multiline: true }),
+        seoDescription: fields.text({ label: 'Meta Description (optional)', description: 'Nur für Google, max. 155 Zeichen. Leer = Kurzbeschreibung.', multiline: true }),
         category: fields.text({ label: 'Kategorie' }),
         publishedAt: fields.date({ label: 'Veröffentlicht am', validation: { isRequired: true } }),
         readingMinutes: fields.integer({ label: 'Lesezeit in Minuten', defaultValue: 5 }),

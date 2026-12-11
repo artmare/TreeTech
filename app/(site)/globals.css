@@ -175,3 +175,11 @@ footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{text-de
 .art h2{margin-top:44px;scroll-margin-top:90px}.art h2:first-of-type{margin-top:0}.art h2 .no{display:block;font-size:14px;font-weight:800;color:var(--or);letter-spacing:.06em;margin-bottom:6px;font-stretch:100%}
 .art ol.big-list{padding-left:22px}
 h1,h2,h3{hyphens:auto;overflow-wrap:break-word}
+
+/* Utilities (replace former inline style attributes) */
+.demo.fading{opacity:.15}
+.mt10{margin-top:10px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt28{margin-top:28px}
+.mb20{margin-bottom:20px}.mb24{margin-bottom:24px}.mb28{margin-bottom:28px}.mb36{margin-bottom:36px}.mw16{max-width:16em}.m0{margin:0}
+.fs13{font-size:13px}.fs18{font-size:18px}.h2s{font-size:clamp(24px,3vw,34px)}.jc{justify-content:center}.on-dark{color:#fff}
+.th[data-ph]{background:#0e4a34;display:grid;place-items:center;color:#b9f0cf;font-weight:800;font-size:26px;font-stretch:112%}
+ol.fahr{list-style:none;margin:0;padding:0}.post>article{display:contents}
