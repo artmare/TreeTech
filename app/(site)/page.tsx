@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { HeroShowcase } from '@/components/HeroShowcase';
 import { Contact } from '@/components/Contact';
-import { BlogTeaser, Industries, Pricing, Guarantee, Work } from '@/components/Sections';
+import { BlogTeaser, Industries, OwnTools, Pricing, Guarantee, Work } from '@/components/Sections';
 import { getHome, getPosts, getReferences, getSettings } from '@/lib/content';
 
 export default async function HomePage() {
@@ -49,6 +49,7 @@ export default async function HomePage() {
       </header>
       <Industries />
       <Pricing />
+      <OwnTools />
       <Guarantee />
       <Work items={refs} />
       <BlogTeaser posts={posts} />

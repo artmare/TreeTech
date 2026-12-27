@@ -48,7 +48,9 @@ const nextConfig: NextConfig = {
     const fallback = LOCALES.map((l) => ({ source: `/${l}/:path+`, destination: '/:path+', permanent: true }));
     // One host only: www.treetech.at → treetech.at (avoids duplicate content).
     const www = { source: '/:path*', has: [{ type: 'host' as const, value: 'www.treetech.at' }], destination: 'https://treetech.at/:path*', permanent: true };
-    return [www, ...specific, ...fallback];
+    // Article withdrawn in December 2026.
+    const retired = { source: '/blog/partnerschaft-treetech-iweb', destination: '/blog', permanent: true };
+    return [www, retired, ...specific, ...fallback];
   },
   async headers() {
     return [

@@ -45,6 +45,36 @@ export const MORE_SERVICES = [
   ['Eigene Web-App', 'Buchungssystem, Kundenportal oder internes Tool. Ab € 3.900, nach einem Analyse-Workshop.'],
 ] as const;
 
+/** Own products. In testing since December 2026; free for clients with an active Pflege plan. */
+export const OWN_TOOLS = [
+  {
+    name: 'UniqueCRM',
+    url: 'https://uniquecrm.treetech.at',
+    host: 'uniquecrm.treetech.at',
+    summary: 'Behalten Sie jede Anfrage im Blick, vom ersten Kontakt bis zum Auftrag.',
+    points: [
+      'E-Mail, Messenger und Website-Chat in einem Posteingang',
+      'Offene Angebote nach Verkaufsphasen geordnet',
+      'Formularanfragen werden zu Kontakt und Rückrufaufgabe',
+      'Import aus Excel oder CSV',
+    ],
+    article: { href: '/blog/crm-fuer-kleine-betriebe', label: 'Wann sich ein CRM lohnt' },
+  },
+  {
+    name: 'UniqueCMS',
+    url: 'https://uniquecms.treetech.at',
+    host: 'uniquecms.treetech.at',
+    summary: 'Ändern Sie Texte, Bilder und Preise Ihrer Website selbst, ohne Programmieren.',
+    points: [
+      'Text anklicken und direkt auf der Seite ändern',
+      'Änderungen zuerst auf einer Kopie prüfen',
+      'Erst online, wenn Sie veröffentlichen',
+      'Frühere Versionen wiederherstellen',
+    ],
+    article: { href: '/blog/cms-website-selbst-bearbeiten', label: 'Website selbst bearbeiten' },
+  },
+] as const;
+
 export const NAV = [
   { href: '/', label: 'Startseite' },
   { href: '/leistungen', label: 'Leistungen & Preise' },
