@@ -1,4 +1,5 @@
 import { getPosts, getPricing, getSettings, SITE_URL } from '@/lib/content';
+import { OWN_TOOLS } from '@/lib/static-content';
 
 /** llms.txt (llmstxt.org): short, machine-readable summary of the site for AI assistants. Built from the CMS content. */
 export const dynamic = 'force-static';
@@ -14,6 +15,9 @@ export async function GET() {
     '',
     '## Pakete',
     ...pricing.packages.map((p) => `- ${p.name}: ${p.price}. ${p.description}`),
+    '',
+    '## Eigene Software (Testphase, mit laufender Pflege kostenlos)',
+    ...OWN_TOOLS.map((t) => `- [${t.name}](${t.url}): ${t.summary}`),
     '',
     '## Seiten',
     `- [Leistungen & Preise](${SITE_URL}/leistungen): Pakete, Ablauf, häufige Fragen`,

@@ -2,7 +2,7 @@ import { pageMeta } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Contact } from '@/components/Contact';
 import { PageHeader } from '@/components/PageHeader';
-import { Faq, Features, MoreServices, Pricing, Process } from '@/components/Sections';
+import { Faq, Features, MoreServices, OwnTools, Pricing, Process } from '@/components/Sections';
 
 export const metadata: Metadata = pageMeta({
   path: '/leistungen',
@@ -18,6 +18,7 @@ export default function LeistungenPage() {
       <Pricing />
       <Process />
       <MoreServices />
+      <OwnTools />
       <Faq />
       <Contact />
     </>

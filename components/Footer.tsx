@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getSettings } from '@/lib/content';
+import { OWN_TOOLS } from '@/lib/static-content';
 import { ConsentSettingsButton } from './ConsentSettingsButton';
 
 export async function Footer() {
@@ -25,6 +26,11 @@ export async function Footer() {
             <Link href="/leistungen#preise">Business-Website</Link>
             <Link href="/leistungen">Relaunch &amp; Extras</Link>
             <Link href="/leistungen#preise">Website-Pflege</Link>
+            {OWN_TOOLS.map((t) => (
+              <a key={t.name} href={t.url} target="_blank" rel="noopener">
+                {t.name}
+              </a>
+            ))}
           </div>
           <div>
             <b>TreeTech</b>

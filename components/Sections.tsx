@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatDate, getFaq, getPricing, type PostMeta, type Reference } from '@/lib/content';
-import { FEATURES, INDUSTRIES, INDUSTRY_NEEDS, MORE_SERVICES, PROCESS } from '@/lib/static-content';
+import { FEATURES, INDUSTRIES, INDUSTRY_NEEDS, MORE_SERVICES, OWN_TOOLS, PROCESS } from '@/lib/static-content';
 import { IndustryIcon } from './Icons';
 
 export function Industries() {
@@ -121,6 +121,42 @@ export async function Pricing() {
           ))}
         </div>
         {pricing.note ? <p className="note">{pricing.note}</p> : null}
+      </div>
+    </section>
+  );
+}
+
+export function OwnTools() {
+  return (
+    <section className="band soft" id="software">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2>Unser eigenes CRM und CMS. Mit Pflege kostenlos.</h2>
+          <p>
+            Beide Programme entwickeln wir selbst, beide sind gerade in der Testphase. Solange Ihre Pflege läuft, zahlen Sie dafür nichts
+            extra. <Link href="/blog/uniquecrm-uniquecms-testphase">Was Testphase heißt</Link>
+          </p>
+        </div>
+        <div className="bx tools">
+          {OWN_TOOLS.map((t) => (
+            <div key={t.name}>
+              <span className="pill">Testphase</span>
+              <h3>{t.name}</h3>
+              <p>{t.summary}</p>
+              <ul>
+                {t.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <p className="go">
+                <a className="btn gh" href={t.url} target="_blank" rel="noopener">
+                  {t.host}
+                </a>
+                <Link href={t.article.href}>{t.article.label}</Link>
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
